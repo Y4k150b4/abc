@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://Y4k150b4.github.io/sg-deals/sitemap.xml
