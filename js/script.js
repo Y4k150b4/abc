@@ -19,9 +19,8 @@ function renderDeals(filter = 'All') {
   const filtered = filter === 'All' ? deals : deals.filter(d => d.category === filter);
 
   grid.innerHTML = filtered.map(deal => {
-    // Show a clean label for any URL; keep short codes as-is
-    const isUrl = deal.code.startsWith('http');
-    const displayCode = isUrl ? 'Referral Link' : deal.code;
+    // Always show the actual code/link; CSS will truncate with ellipsis if too long
+    const displayCode = deal.code;
 
     return `
     <article class="deal-card">
