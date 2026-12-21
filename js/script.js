@@ -58,8 +58,18 @@ function renderDeals(filter = 'All') {
   });
 }
 
+function setLastUpdated() {
+  const el = document.getElementById('last-updated');
+  if (!el) return;
+  const today = new Date();
+  const options = { day: 'numeric', month: 'long', year: 'numeric' };
+  const formatted = today.toLocaleDateString('en-SG', options);
+  el.textContent = `Last updated: ${formatted}`;
+}
+
 // Init
 document.addEventListener('DOMContentLoaded', () => {
+  setLastUpdated();
   renderFilters();
   renderDeals();
 });
