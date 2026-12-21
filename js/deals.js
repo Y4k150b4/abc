@@ -60,6 +60,30 @@ const deals = [
     source: "Crypto.com"
   },
   {
+    id: "shopee-new",
+    category: "Shopping",
+    title: "Shopee New User Vouchers",
+    description: "New users can claim vouchers via the link: S$15 off first purchase (no min spend with certain cards) and S$20 off first ShopeeMall order. Check the app for latest bank-specific codes.",
+    code: "https://s.shopee.sg/LpkCAIXKb",
+    link: "https://s.shopee.sg/LpkCAIXKb",
+    expiry: "Ongoing",
+    benefit: "Up to S$20",
+    type: "promo",
+    source: "Shopee"
+  },
+  {
+    id: "shopback",
+    category: "Shopping",
+    title: "ShopBack Cashback",
+    description: "Earn cashback on Shopee, Lazada, Grab, Klook, Agoda and hundreds of stores. New users who sign up with code 6nQ0CY or the link typically receive a welcome bonus (S$5–S$10) after earning a set amount of confirmed cashback. Stack with other promos.",
+    code: "6nQ0CY",
+    link: "https://app.shopback.com/R8iEiHd428b",
+    expiry: "Ongoing",
+    benefit: "Cashback + Welcome Bonus",
+    type: "referral",
+    source: "ShopBack"
+  },
+  {
     id: "grab-airport",
     category: "Grab & Rides",
     title: "Grab Airport Rides – UOB",
@@ -96,28 +120,124 @@ const deals = [
     source: "Grab"
   },
   {
-    id: "shopee-new",
-    category: "Shopping",
-    title: "Shopee New User Vouchers",
-    description: "New users can claim vouchers via the link: S$15 off first purchase (no min spend with certain cards) and S$20 off first ShopeeMall order. Check the app for latest bank-specific codes.",
-    code: "https://s.shopee.sg/LpkCAIXKb",
-    link: "https://s.shopee.sg/LpkCAIXKb",
-    expiry: "Ongoing",
-    benefit: "Up to S$20",
+    id: "grab-newuser-ride",
+    category: "Grab & Rides",
+    title: "Grab New User First Ride",
+    description: "New Grab users get 10% off their first ride, capped at S$2, with code NEWUSER. Not applicable for Saver | Hitch and Metered Taxi.",
+    code: "NEWUSER",
+    link: "https://www.grab.com/sg/campaign/grab-promo-codes/",
+    expiry: "Check Grab app",
+    benefit: "10% off",
     type: "promo",
-    source: "Shopee"
+    source: "Grab"
   },
   {
-    id: "shopback",
+    id: "grab-dbs-rides",
+    category: "Grab & Rides",
+    title: "Grab Rides – DBS/POSB",
+    description: "S$3 off eligible Grab rides for DBS/POSB cardholders, no minimum spend. Not applicable for GrabHitch and Shuttle.",
+    code: "DBSRIDESG",
+    link: "https://www.grab.com/sg/campaign/grab-promo-codes/",
+    expiry: "31 Dec 2026",
+    benefit: "S$3 off",
+    type: "promo",
+    source: "Grab"
+  },
+  {
+    id: "grabfood-new",
+    category: "Food Delivery",
+    title: "GrabFood New User Free Delivery",
+    description: "New GrabFood users get free delivery on their first GrabFood order with min. spend S$10. Limited to 1 redemption per user.",
+    code: "GFNEW",
+    link: "https://www.grab.com/sg/campaign/grab-promo-codes/",
+    expiry: "31 Dec 2026",
+    benefit: "Free delivery",
+    type: "promo",
+    source: "Grab"
+  },
+  {
+    id: "grabfood-dbs",
+    category: "Food Delivery",
+    title: "GrabFood – DBS/POSB",
+    description: "S$4 off GrabFood orders for DBS/POSB cardholders, min. spend S$40.",
+    code: "DBSFOODSG",
+    link: "https://www.grab.com/sg/campaign/grab-promo-codes/",
+    expiry: "31 Dec 2026",
+    benefit: "S$4 off",
+    type: "promo",
+    source: "Grab"
+  },
+  {
+    id: "grabfood-pickup",
+    category: "Food Delivery",
+    title: "GrabFood Pickup 20% Off",
+    description: "20% off selected GrabFood Pickup orders, no min. spend, capped at S$8. Selected merchants only, limited redemptions.",
+    code: "PICKUP20",
+    link: "https://www.grab.com/sg/campaign/grab-promo-codes/",
+    expiry: "31 Dec 2026",
+    benefit: "20% off",
+    type: "promo",
+    source: "Grab"
+  },
+  {
+    id: "foodpanda-newpanda",
+    category: "Food Delivery",
+    title: "foodpanda New User 50% Off",
+    description: "New users get 50% off their first foodpanda food delivery order, capped at S$8, with code NEWPANDA.",
+    code: "NEWPANDA",
+    link: "https://www.foodpanda.sg/",
+    expiry: "31 Dec 2026",
+    benefit: "50% off",
+    type: "promo",
+    source: "foodpanda"
+  },
+  {
+    id: "foodpanda-hellotrust",
+    category: "Food Delivery",
+    title: "foodpanda 60% Off with Trust Card",
+    description: "New foodpanda customers paying with an eligible Trust Bank card get 60% off their first order, no min. spend, capped at S$10.",
+    code: "HELLOTRUST",
+    link: "https://www.foodpanda.sg/",
+    expiry: "30 Sep 2027",
+    benefit: "60% off",
+    type: "promo",
+    source: "foodpanda"
+  },
+  {
+    id: "shopee-hsbc-new",
     category: "Shopping",
-    title: "ShopBack Cashback",
-    description: "Earn cashback on Shopee, Lazada, Grab, Klook, Agoda and hundreds of stores. New users who sign up with code 6nQ0CY or the link typically receive a welcome bonus (S$5–S$10) after earning a set amount of confirmed cashback. Stack with other promos.",
-    code: "6nQ0CY",
-    link: "https://app.shopback.com/R8iEiHd428b",
-    expiry: "Ongoing",
-    benefit: "Cashback + Welcome Bonus",
-    type: "referral",
-    source: "ShopBack"
+    title: "Shopee New Customers – HSBC",
+    description: "New Shopee customers get S$15 off with no minimum spend when paying with an HSBC Credit or Debit Card. Key in HSBCNEW2026 before checkout. One redemption per Shopee account.",
+    code: "HSBCNEW2026",
+    link: "https://www.hsbc.com.sg/card-promotions/lifestyle-shopping/shopee-new/",
+    expiry: "31 Dec 2026",
+    benefit: "S$15 off",
+    type: "promo",
+    source: "HSBC"
+  },
+  {
+    id: "tripcom-flight-new",
+    category: "Travel",
+    title: "Trip.com New User Flight Discount",
+    description: "New Trip.com users save up to S$20 on their first flight booking with code TRIPFLIGHT26SG.",
+    code: "TRIPFLIGHT26SG",
+    link: "https://sg.trip.com/hot/articles/trip.com-promo-code.html",
+    expiry: "31 Dec 2026",
+    benefit: "Up to S$20 off",
+    type: "promo",
+    source: "Trip.com"
+  },
+  {
+    id: "geneco-rebate",
+    category: "Utilities",
+    title: "Geneco S$130 Bill Rebate",
+    description: "Sign up online for Geneco's Get It Fixed 24 electricity plan and apply promo code GENECO130 for a S$130 bill rebate. Online sign-ups only.",
+    code: "GENECO130",
+    link: "https://www.geneco.sg/residential/latest-offers/grab-130-bill-rebate/",
+    expiry: "4 Jan 2027",
+    benefit: "S$130 rebate",
+    type: "promo",
+    source: "Geneco"
   }
 ];
 
