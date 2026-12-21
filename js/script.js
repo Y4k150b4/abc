@@ -18,7 +18,13 @@ function renderDeals(filter = 'All') {
   const grid = document.getElementById('deals-grid');
   const filtered = filter === 'All' ? deals : deals.filter(d => d.category === filter);
 
-  grid.innerHTML = filtered.map(deal => `
+  grid.innerHTML = filtered.map(deal => {
+    // For display: if code is a long URL, show a shorter label
+    const displayCode = deal.code.startsWith('http') && deal.code.length > 40
+      ? 'Referral Link'
+      : deal.code;
+
+    return `
     <article class="deal-card">
       <div class="deal-header">
         <span class="deal-category">${deal.category}</span>
@@ -28,8 +34,8 @@ function renderDeals(filter = 'All') {
       <div class="deal-body">
         <p>${deal.description}</p>
         <div class="code-box">
-          <code>${deal.code}</code>
-          <button class="copy-btn" data-code="${deal.code}">Copy</button>
+          <code>${displayCode}</code>
+          <button class="copy-btn" data-copy="${deal.code}">Copy</button>
         </div>
       </div>
       <div class="deal-footer">
@@ -37,13 +43,14 @@ function renderDeals(filter = 'All') {
         <a href="${deal.link}" target="_blank" rel="noopener noreferrer" class="cta-btn">Get Deal</a>
       </div>
     </article>
-  `).join('');
+  `;
+  }).join('');
 
   // Attach copy handlers
   document.querySelectorAll('.copy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const code = btn.dataset.code;
-      navigator.clipboard.writeText(code).then(() => {
+      const textToCopy = btn.dataset.copy;
+      navigator.clipboard.writeText(textToCopy).then(() => {
         const original = btn.textContent;
         btn.textContent = 'Copied!';
         btn.classList.add('copied');
@@ -52,7 +59,7 @@ function renderDeals(filter = 'All') {
           btn.classList.remove('copied');
         }, 2000);
       }).catch(() => {
-        alert('Failed to copy. Please copy manually: ' + code);
+        alert('Failed to copy. Please copy manually: ' + textToCopy);
       });
     });
   });

@@ -100,7 +100,7 @@ const deals = [
     category: "Shopping",
     title: "Shopee New User Vouchers",
     description: "New users can claim vouchers via the link: S$15 off first purchase (no min spend with certain cards) and S$20 off first ShopeeMall order. Check the app for latest bank-specific codes.",
-    code: "New User Link",
+    code: "https://s.shopee.sg/LpkCAIXKb",
     link: "https://s.shopee.sg/LpkCAIXKb",
     expiry: "Ongoing",
     benefit: "Up to S$20",
