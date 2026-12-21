@@ -19,10 +19,9 @@ function renderDeals(filter = 'All') {
   const filtered = filter === 'All' ? deals : deals.filter(d => d.category === filter);
 
   grid.innerHTML = filtered.map(deal => {
-    // For display: if code is a long URL, show a shorter label
-    const displayCode = deal.code.startsWith('http') && deal.code.length > 40
-      ? 'Referral Link'
-      : deal.code;
+    // Show a clean label for any URL; keep short codes as-is
+    const isUrl = deal.code.startsWith('http');
+    const displayCode = isUrl ? 'Referral Link' : deal.code;
 
     return `
     <article class="deal-card">
@@ -34,7 +33,7 @@ function renderDeals(filter = 'All') {
       <div class="deal-body">
         <p>${deal.description}</p>
         <div class="code-box">
-          <code>${displayCode}</code>
+          <code title="${deal.code}">${displayCode}</code>
           <button class="copy-btn" data-copy="${deal.code}">Copy</button>
         </div>
       </div>
