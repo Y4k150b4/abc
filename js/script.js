@@ -1,4 +1,12 @@
-// Render filters and deals
+// Map of deal IDs that have dedicated pages
+const detailPages = {
+  'maribank': '/banks/maribank-referral-code/',
+  'trust-bank': '/banks/trust-bank-referral-code/',
+  'moomoo': '/investment/moomoo-referral-code/',
+  'tiger': '/investment/tiger-brokers-referral-code/',
+  'shopback': '/shopping/shopback-referral-code/'
+};
+
 function renderFilters() {
   const filtersEl = document.getElementById('filters');
   filtersEl.innerHTML = categories.map(cat => 
@@ -19,8 +27,10 @@ function renderDeals(filter = 'All') {
   const filtered = filter === 'All' ? deals : deals.filter(d => d.category === filter);
 
   grid.innerHTML = filtered.map(deal => {
-    // Always show the actual code/link; CSS will truncate with ellipsis if too long
     const displayCode = deal.code;
+    const detailLink = detailPages[deal.id]
+      ? `<a href="${detailPages[deal.id]}" class="view-details" style="font-size:0.85rem;margin-top:8px;display:inline-block;">View details</a>`
+      : '';
 
     return `
     <article class="deal-card">
@@ -35,16 +45,16 @@ function renderDeals(filter = 'All') {
           <code title="${deal.code}">${displayCode}</code>
           <button class="copy-btn" data-copy="${deal.code}">Copy</button>
         </div>
+        ${detailLink}
       </div>
       <div class="deal-footer">
         <span>Expires: ${deal.expiry}</span>
-        <a href="${deal.link}" target="_blank" rel="noopener noreferrer" class="cta-btn">Get Deal</a>
+        <a href="${deal.link}" target="_blank" rel="sponsored noopener noreferrer" class="cta-btn">Get Deal</a>
       </div>
     </article>
   `;
   }).join('');
 
-  // Attach copy handlers
   document.querySelectorAll('.copy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const textToCopy = btn.dataset.copy;
@@ -63,18 +73,8 @@ function renderDeals(filter = 'All') {
   });
 }
 
-function setLastUpdated() {
-  const el = document.getElementById('last-updated');
-  if (!el) return;
-  const today = new Date();
-  const options = { day: 'numeric', month: 'long', year: 'numeric' };
-  const formatted = today.toLocaleDateString('en-SG', options);
-  el.textContent = `Last updated: ${formatted}`;
-}
-
-// Init
+// Init — last verified date is now static in HTML
 document.addEventListener('DOMContentLoaded', () => {
-  setLastUpdated();
   renderFilters();
   renderDeals();
 });
