@@ -89,7 +89,7 @@ const deals = [
     title: "Shopee VIP Referral",
     description: "Use referral code VIPR2d6tXEbmao8cdlFn to sign up for Shopee VIP and unlock exclusive benefits, extra discounts, and free shipping perks for eligible new users.",
     code: "VIPR2d6tXEbmao8cdlFn",
-    link: "https://shopee.sg/",
+    link: "https://u.shopee.sg/shopeevip?code=VIPR2d6tXEbmao8cdlFn",
     expiry: "Ongoing",
     benefit: "VIP benefits",
     type: "referral",
