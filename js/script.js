@@ -4,7 +4,8 @@ const detailPages = {
   'trust-bank': '/banks/trust-bank-referral-code/',
   'moomoo': '/investment/moomoo-referral-code/',
   'tiger': '/investment/tiger-brokers-referral-code/',
-  'shopback': '/shopping/shopback-referral-code/'
+  'shopback': '/shopping/shopback-referral-code/',
+  'stashaway': '/investing/stashaway-referral-code/'
 };
 
 function renderFilters() {
