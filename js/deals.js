@@ -96,6 +96,18 @@ const deals = [
     source: "Shopee"
   },
   {
+    id: "stashaway",
+    category: "Investing",
+    title: "StashAway Referral",
+    description: "Use referral code NV3AG34X when signing up for StashAway. New users can unlock welcome rewards or fee credits on their first investment. Check the app for current bonus terms.",
+    code: "NV3AG34X",
+    link: "https://www.stashaway.sg/",
+    expiry: "Ongoing",
+    benefit: "Welcome rewards",
+    type: "referral",
+    source: "StashAway"
+  },
+  {
     id: "grab-airport",
     category: "Grab & Rides",
     title: "Grab Airport Rides – UOB",
